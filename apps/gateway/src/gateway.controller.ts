@@ -2,6 +2,7 @@ import { Controller, Get, Inject } from '@nestjs/common';
 import { GatewayService } from './gateway.service';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
+import { Public } from './auth/public.decorator';
 
 @Controller()
 export class GatewayController {
@@ -17,6 +18,7 @@ export class GatewayController {
   }
 
   @Get('health')
+  @Public() //as long as I imported auth module, the global guard applies to routes just like this, this is your own Public decorator that u made
   async health(){
 
     const ping = async (serviceName: string, client:ClientProxy)=> { //ping here, s just a reusable helper,so we can ping our clients, which have a type of client proxy
